@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Jaswanth ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+        overflow: hidden;
+        text-align: center;
+        color: #b30059;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 3em;
+    }
+
+    #typewriter {
+        font-size: 1.6em;
+        margin-top: 20px;
+        min-height: 60px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        background: #ff4d6d;
+        border: none;
+        padding: 15px 25px;
+        margin: 10px;
+        font-size: 1.1em;
+        color: white;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #e6004c;
+    }
+
+    .flower, .heart {
+        position: absolute;
+        top: -50px;
+        font-size: 28px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌹 Happy Rose Day Jaswanth 🌹</h1>
+<div id="typewriter"></div>
+
+<div class="buttons">
+    <button onclick="playMusic()">🎶 Play Music</button>
+    <button onclick="flowerExplosion()">🌸 Flower Explosion</button>
+    <button onclick="heartExplosion()">💖 Heart Explosion</button>
+    <button onclick="finalLove()">💌 Final Message</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="neelothi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* TYPEWRITER EFFECT */
+const messages = [
+    "To my dearest Jaswanth ❤️",
+    "You make my life more colorful 🌈",
+    "Every day I fall for you again 💕",
+    "Happy Rose Day, my love 🌹"
+];
+
+let msgIndex = 0;
+let charIndex = 0;
+const speed = 70;
+const typeDiv = document.getElementById("typewriter");
+
+function typeEffect() {
+    if (charIndex < messages[msgIndex].length) {
+        typeDiv.innerHTML += messages[msgIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, speed);
+    } else {
+        setTimeout(() => {
+            typeDiv.innerHTML = "";
+            charIndex = 0;
+            msgIndex = (msgIndex + 1) % messages.length;
+            typeEffect();
+        }, 2000);
+    }
+}
+typeEffect();
+
+/* BACKGROUND FLOWERS */
+function createFlower() {
+    const f = document.createElement("div");
+    f.className = "flower";
+    f.innerHTML = "🌸";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 7000);
+}
+setInterval(createFlower, 400);
+
+/* MUSIC */
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+/* FLOWER EXPLOSION */
+function flowerExplosion() {
+    for (let i = 0; i < 30; i++) {
+        const f = document.createElement("div");
+        f.className = "flower";
+        f.innerHTML = "🌹";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 100 + "vh";
+        f.style.animationDuration = "2s";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 2000);
+    }
+}
+
+/* HEART EXPLOSION */
+function heartExplosion() {
+    for (let i = 0; i < 35; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.top = Math.random() * 100 + "vh";
+        h.style.animationDuration = "2s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2000);
+    }
+}
+
+/* FINAL MESSAGE */
+function finalLove() {
+    typeDiv.innerHTML =
+        "❤️ I LOVE YOU MORE AND MORE, FOREVER JASWANTH ❤️";
+}
+</script>
+
+</body>
+</html>
